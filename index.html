@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Pribadi | Dara Qurratun Nauroh</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #f5c6d8;
+    --light: #fff5f9;
+    --rose: #d879a0;
+    --dark: #87465f;
+    --text: #59444d;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+header {
+    background: rgba(255,255,255,0.95);
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #d879a020;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    margin-left: 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+/* UMUM */
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--rose);
+}
+
+/* HOME */
+#home {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(135deg,#fff5f9,#f8d9e6);
+}
+
+.home-text {
+    max-width: 600px;
+}
+
+.home-text h3 {
+    color: var(--rose);
+    font-size: 20px;
+}
+
+.home-text h1 {
+    font-size: 48px;
+    color: var(--dark);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.home-text p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-right: 8px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.profile-photo {
+    width: 300px;
+    height: 350px;
+    background: #f2c2d5;
+    border: 8px solid white;
+    border-radius: 48% 48% 25% 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--dark);
+    text-align: center;
+    box-shadow: 0 10px 30px #d879a030;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ABOUT */
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.about-box {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #d879a020;
+    max-width: 850px;
+}
+
+.about-box p {
+    margin-bottom: 15px;
+}
+
+/* BIODATA */
+.biodata {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.biodata div {
+    background: var(--light);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.biodata b {
+    color: var(--dark);
+}
+
+/* PENDIDIKAN */
+.education-container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.education-card {
+    background: white;
+    padding: 25px;
+    border-left: 5px solid var(--rose);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #d879a020;
+}
+
+.education-card h3 {
+    color: var(--dark);
+}
+
+/* SKILLS */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #d879a020;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+}
+
+.skill-card .icon {
+    font-size: 35px;
+}
+
+.skill-card h3 {
+    color: var(--dark);
+}
+
+/* PROJECT */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 15px #d879a020;
+}
+
+.project-card h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+/* GALERI */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px #d879a020;
+    transition: .3s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.03);
+}
+
+/* KONTAK */
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px #d879a020;
+}
+
+.contact-box p {
+    margin: 12px 0;
+}
+
+.contact-box a {
+    color: var(--rose);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 60px;
+    }
+
+    .home-text h1 {
+        font-size: 35px;
+    }
+
+    .about-container {
+        flex-direction: column;
+    }
+
+    .skills-container,
+    .project-container,
+    .gallery-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    section {
+        padding: 60px 6%;
+    }
+
+    .skills-container,
+    .project-container,
+    .gallery-container,
+    .biodata {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-photo {
+        width: 240px;
+        height: 280px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">Dara ♡</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Pendidikan</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Proyek</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#contact">Kontak</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+
+    <div class="home-text">
+        <h3>WELCOME TO MY PERSONAL WEBSITE ♡</h3>
+        <h1>Hai, Aku Dara Qurratun Nauroh!</h1>
+
+        <p>
+            Selamat datang di website pribadiku.
+            Aku adalah seorang mahasiswa yang sedang belajar,
+            berkembang, dan mencoba berbagai pengalaman baru.
+            Mari mengenal lebih dekat tentang diriku!
+        </p>
+
+        <a href="#about" class="btn">Tentang Saya</a>
+        <a href="#contact" class="btn">Hubungi Saya</a>
+    </div>
+
+    <div class="profile-photo">
+        <!-- Ganti foto-profil.jpg dengan foto kamu -->
+        <img src="foto-profil.jpg" alt="Foto Dara"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='♡<br>Foto Dara';">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-container">
+        <div class="about-box">
+
+            <p>
+                Halo! Perkenalkan, nama saya
+                <b>Dara Qurratun Nauroh</b>.
+                Saya berasal dari Telagawaru, Labuapi.
+                Saat ini saya sedang menempuh pendidikan
+                di Universitas Islam Negeri Mataram.
+            </p>
+
+            <p>
+                Saya merupakan pribadi yang senang belajar
+                hal baru dan mendapatkan pengalaman.
+                Saya memiliki keinginan untuk terus berkembang,
+                meningkatkan kemampuan diri, serta menjadi
+                pribadi yang lebih baik di masa depan.
+            </p>
+
+            <p>
+                Melalui website ini, saya ingin memperkenalkan
+                diri, pendidikan, kemampuan, pengalaman,
+                dan beberapa proyek yang pernah saya kerjakan.
+            </p>
+
+            <div class="biodata">
+                <div><b>Nama:</b><br>Dara Qurratun Nauroh</div>
+                <div><b>Tempat Tinggal:</b><br>Telagawaru, Labuapi</div>
+                <div><b>Pendidikan:</b><br>Mahasiswa</div>
+                <div><b>Program Studi:</b><br>Kewirausahaan</div>
+                <div><b>Universitas:</b><br>UIN Mataram</div>
+                <div><b>Warna Favorit:</b><br>Pink Pastel</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="education">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="education-container">
+
+        <div class="education-card">
+            <h3>🎓 Universitas Islam Negeri Mataram</h3>
+            <p>Program Studi Kewirausahaan</p>
+            <p>Mahasiswa aktif</p>
+        </div>
+
+        <div class="education-card">
+            <h3>🎓 SMAN 1 Sikur</h3>
+            <p>Pendidikan Menengah Atas</p>
+            <p>Lulus Tahun 2024</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <div class="icon">💬</div>
+            <h3>Komunikasi</h3>
+            <p>Kemampuan menyampaikan informasi dan berinteraksi dengan orang lain.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🤝</div>
+            <h3>Kerja Sama</h3>
+            <p>Mampu bekerja bersama orang lain dalam menyelesaikan tugas.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">💻</div>
+            <h3>Teknologi</h3>
+            <p>Memanfaatkan teknologi untuk membantu kegiatan belajar dan bekerja.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">📱</div>
+            <h3>Digital Marketing</h3>
+            <p>Mempelajari pemasaran melalui media sosial dan platform digital.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">💡</div>
+            <h3>Kreativitas</h3>
+            <p>Mencoba ide baru dan mengembangkan berbagai gagasan.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="icon">🌷</div>
+            <h3>Kewirausahaan</h3>
+            <p>Mempelajari pengelolaan dan pengembangan sebuah usaha.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT -->
+<section id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>🎀 Toko Aksesoris Dara</h3>
+            <p>
+                Proyek pembuatan toko online aksesoris
+                sebagai pengalaman belajar membangun usaha
+                dan memanfaatkan teknologi digital.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>🥟 Bono Dimsum</h3>
+            <p>
+                Proyek analisis strategi pengembangan UMKM
+                dengan menerapkan strategi diferensiasi
+                dan pemasaran digital.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>🌿 Herbal Soap Care</h3>
+            <p>
+                Proyek kewirausahaan sosial berupa
+                pembuatan sabun herbal dari tumbuhan
+                bersama Panti Asuhan Darul Aitam.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALERI -->
+<section id="gallery">
+
+    <h2 class="section-title">My <span>Gallery</span></h2>
+
+    <div class="gallery-container">
+
+        <!-- Ganti nama gambar sesuai foto yang kamu masukkan -->
+        <img src="foto1.jpg" alt="Foto Galeri 1">
+        <img src="foto2.jpg" alt="Foto Galeri 2">
+        <img src="foto3.jpg" alt="Foto Galeri 3">
+        <img src="foto4.jpg" alt="Foto Galeri 4">
+        <img src="foto5.jpg" alt="Foto Galeri 5">
+        <img src="foto6.jpg" alt="Foto Galeri 6">
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="contact-box">
+
+        <h3>Let's Be Friends! 💗</h3>
+
+        <p>
+            Terima kasih telah mengunjungi website pribadi saya.
+            Jangan ragu untuk menghubungi saya melalui media sosial.
+        </p>
+
+        <p>📷 Instagram:
+            <a href="https://instagram.com/" target="_blank">
+                Instagram Saya
+            </a>
+        </p>
+
+        <p>🎵 TikTok:
+            <a href="https://tiktok.com/" target="_blank">
+                TikTok Saya
+            </a>
+        </p>
+
+        <p>💌 Email:
+            <a href="mailto:emailkamu@gmail.com">
+                Email Saya
+            </a>
+        </p>
+
+        <p>📱 WhatsApp:
+            <a href="https://wa.me/" target="_blank">
+                Hubungi Saya
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Dara Qurratun Nauroh</p>
+    <p>Made with Love ♡ Pastel Pink Website</p>
+</footer>
+
+</body>
+</html>
